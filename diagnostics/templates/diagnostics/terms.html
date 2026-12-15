@@ -1,0 +1,390 @@
+
+{% extends "diagnostics/base.html" %}
+{% block title %}Terms & Conditions | CropCare NG{% endblock %}
+
+{% block content %}
+<style>
+  .terms-wrapper {
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+
+  .terms-card {
+    border: 1px solid #e5eceb;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(7, 59, 66, .06);
+  }
+
+  .terms-hero {
+    background: linear-gradient(135deg, #073B42, #12616A);
+    color: #fff;
+    padding: 38px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .terms-hero::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 35px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: -65px;
+    top: -90px;
+  }
+
+  .terms-icon {
+    width: 58px;
+    height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background: rgba(255,255,255,.14);
+    font-size: 27px;
+    margin-bottom: 18px;
+  }
+
+  .terms-content {
+    padding: 35px 38px;
+  }
+
+  .terms-section {
+    display: flex;
+    gap: 17px;
+    padding: 22px 0;
+    border-bottom: 1px solid #edf1f0;
+  }
+
+  .terms-section:last-of-type {
+    border-bottom: 0;
+  }
+
+  .section-icon {
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #eaf5f4;
+    color: #12616A;
+    font-size: 19px;
+  }
+
+  .terms-section h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #073B42;
+    margin-bottom: 9px;
+  }
+
+  .terms-section p {
+    color: #647574;
+    line-height: 1.8;
+    margin-bottom: 0;
+    font-size: .94rem;
+  }
+
+  .advisory-box {
+    background: #fff9e9;
+    border: 1px solid #f5e5b7;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 15px;
+  }
+
+  .advisory-icon {
+    color: #b7791f;
+    font-size: 23px;
+  }
+
+  .advisory-box strong {
+    color: #805b16;
+  }
+
+  .advisory-box p {
+    color: #806d47;
+    line-height: 1.7;
+    font-size: .92rem;
+    margin: 5px 0 0;
+  }
+
+  .terms-footer {
+    background: #f5f9f8;
+    border-top: 1px solid #e5eceb;
+    padding: 24px 38px;
+  }
+
+  .terms-footer a {
+    color: #12616A;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .terms-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 576px) {
+    .terms-hero {
+      padding: 28px 22px;
+    }
+
+    .terms-content {
+      padding: 22px;
+    }
+
+    .terms-footer {
+      padding: 22px;
+    }
+
+    .terms-section {
+      gap: 12px;
+    }
+  }
+</style>
+
+<div class="terms-wrapper py-3 py-lg-4">
+  <div class="terms-card bg-white">
+
+    <!-- Hero -->
+    <div class="terms-hero">
+      <div class="position-relative" style="z-index: 1;">
+        <div class="terms-icon">
+          <i class="bi bi-file-earmark-text"></i>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <span class="badge rounded-pill px-3 py-2"
+                style="background: rgba(255,255,255,.15); color: #fff;">
+            <i class="bi bi-shield-check me-1"></i>
+            Legal Information
+          </span>
+          <span class="small text-white-50">
+            Effective Date: December 2026
+          </span>
+        </div>
+
+        <h1 class="display-6 fw-bold mb-2">Terms &amp; Conditions</h1>
+        <p class="mb-0 text-white-50" style="max-width: 650px; line-height: 1.8;">
+          Please read these terms carefully before using CropCare NG.
+          They explain your responsibilities and the conditions that apply
+          when accessing our agricultural disease screening platform.
+        </p>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="terms-content">
+
+      <div class="advisory-box">
+        <div class="advisory-icon">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+        <div>
+          <strong>Important Agricultural Advisory</strong>
+          <p>
+            CropCare NG provides AI-assisted leaf disease screening for
+            cassava, maize and tomato. It is a decision-support tool and
+            does not replace the professional judgement of qualified
+            agronomists, plant pathologists or agricultural extension officers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 1 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-check2-circle"></i>
+        </div>
+        <div>
+          <h2>1. Acceptance and Acceptable Use</h2>
+          <p>
+            By accessing or using CropCare NG, you agree to comply with
+            these Terms and Conditions. You may use the platform for
+            agricultural screening, educational purposes and extension
+            support. You must not use the platform for unlawful activities,
+            upload harmful or abusive content, attempt unauthorised access,
+            or interfere with the security and proper operation of the service.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-cpu"></i>
+        </div>
+        <div>
+          <h2>2. AI Predictions and Accuracy</h2>
+          <p>
+            CropCare NG uses an artificial intelligence model to analyse
+            uploaded leaf images and provide possible disease classifications.
+            Predictions and confidence scores are generated automatically
+            and may not always be correct. Results can be affected by image
+            quality, lighting, leaf condition and diseases not represented
+            in the model's training data. Users should not treat an AI
+            prediction as a confirmed laboratory diagnosis.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-flask"></i>
+        </div>
+        <div>
+          <h2>3. Treatment and Management Guidance</h2>
+          <p>
+            Symptoms, organic remedies, chemical treatment information and
+            prevention steps displayed by the platform are provided for
+            general guidance. Before applying any chemical product, users
+            should check its approved label, recommended dosage, safety
+            instructions and applicable local regulations. Seek advice from
+            a qualified agricultural professional where necessary.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-person-lock"></i>
+        </div>
+        <div>
+          <h2>4. User Accounts and Security</h2>
+          <p>
+            Users are responsible for providing accurate registration
+            information and protecting their account credentials. Do not
+            share your password or allow unauthorised persons to access
+            your account. You must notify the platform administrator if
+            you become aware of suspected unauthorised access.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-images"></i>
+        </div>
+        <div>
+          <h2>5. Uploaded Images and Diagnostic Records</h2>
+          <p>
+            You must have the right or permission to upload images submitted
+            to the platform. Uploaded images and diagnostic records may be
+            stored and associated with your account to support diagnosis
+            history and platform functionality. Do not upload images
+            containing private or unrelated information.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 6 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-cloud-check"></i>
+        </div>
+        <div>
+          <h2>6. Service Availability and Changes</h2>
+          <p>
+            We aim to keep CropCare NG available and functioning properly.
+            However, access may occasionally be interrupted because of
+            maintenance, technical problems, network failures or model
+            availability. Platform features and content may be updated
+            or changed when necessary.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <div>
+          <h2>7. Privacy and Data Protection</h2>
+          <p>
+            Personal information and diagnostic records are handled in
+            accordance with the platform's Privacy Policy. Users should
+            review the policy to understand what information is collected,
+            how it is used and how it is protected.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 8 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-person-check"></i>
+        </div>
+        <div>
+          <h2>8. Limitation of Responsibility</h2>
+          <p>
+            CropCare NG is provided as an agricultural decision-support
+            service. To the extent permitted by applicable law, the platform
+            does not guarantee that every prediction, confidence score or
+            treatment suggestion will be accurate or suitable for every
+            farm condition. Users remain responsible for verifying results
+            and making informed agricultural decisions.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 9 -->
+      <div class="terms-section">
+        <div class="section-icon">
+          <i class="bi bi-arrow-repeat"></i>
+        </div>
+        <div>
+          <h2>9. Updates to These Terms</h2>
+          <p>
+            These Terms and Conditions may be revised when the platform's
+            features, operations or applicable requirements change.
+            Updated terms will be published on this page with a revised
+            effective date. Continued use of the platform after an update
+            means you acknowledge the revised terms, subject to applicable law.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="terms-footer">
+      <div class="d-flex flex-column flex-md-row align-items-md-center
+                  justify-content-between gap-3">
+        <div>
+          <div class="fw-bold" style="color: #073B42;">
+            Need clarification?
+          </div>
+          <div class="small text-muted">
+            Contact the CropCare NG support team for assistance.
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{% url 'diagnostics:privacy' %}">
+            <i class="bi bi-shield-lock me-1"></i> Privacy Policy
+          </a>
+          <a href="{% url 'diagnostics:contact' %}">
+            <i class="bi bi-envelope me-1"></i> Contact Us
+          </a>
+        </div>
+      </div>
+
+      <div class="text-muted small mt-3 pt-3 border-top">
+        &copy; {% now "Y" %} CropCare NG. All rights reserved.
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

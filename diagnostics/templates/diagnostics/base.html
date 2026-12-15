@@ -1,0 +1,847 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CropCare NG | AI-Driven Crop Disease Predictive System{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #12616A;
+            --primary-dark: #073B42;
+            --primary-light: #D9F0EF;
+            --accent: #F59E0B;
+            --background: #F5F8F7;
+            --text-dark: #20383B;
+            --border: #DCE9E8;
+        }
+
+        *, *::before, *::after {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+            background-color: var(--background);
+            background-image:
+                linear-gradient(
+                    rgba(245, 248, 247, 0.91),
+                    rgba(245, 248, 247, 0.94)
+                ),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* NAVIGATION */
+
+        .main-navbar {
+            background: linear-gradient(
+                120deg,
+                #073B42,
+                #12616A,
+                #073B42
+            );
+            box-shadow: 0 4px 18px rgba(7,59,66,.20);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .navbar-brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,.15);
+        }
+
+        .brand-subtitle {
+            display: block;
+            font-size: .62rem;
+            font-weight: 500;
+            letter-spacing: 1.1px;
+            color: #C6E7E5;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .navbar .nav-link {
+            color: rgba(255,255,255,.88);
+            font-size: .86rem;
+            font-weight: 600;
+            padding: .7rem .75rem !important;
+            border-radius: 8px;
+            transition: all .25s ease;
+            white-space: nowrap;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: #fff;
+            background: rgba(255,255,255,.14);
+        }
+
+        .navbar .nav-link i {
+            color: #FBBF24;
+        }
+
+        .user-label {
+            color: #D9F0EF;
+            font-size: .84rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .user-label i {
+            color: #FBBF24;
+            font-size: 1.05rem;
+        }
+
+        #greetingText {
+            white-space: nowrap;
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,.12);
+            color: white;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 8px;
+            font-size: .82rem;
+            font-weight: 600;
+            padding: 9px 15px;
+        }
+
+        .btn-logout:hover {
+            background: var(--accent);
+            color: var(--primary-dark);
+            border-color: var(--accent);
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255,255,255,.35);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            width: 100%;
+            padding-top: 2rem;
+            padding-bottom: 3rem;
+        }
+
+        /* ALERTS */
+
+        .alert {
+            border: none;
+            border-radius: 12px;
+            font-size: .88rem;
+            padding: 14px 18px;
+            box-shadow: 0 3px 12px rgba(7,59,66,.06);
+        }
+
+        .alert-success {
+            background: #E5F5EC;
+            color: #166534;
+        }
+
+        .alert-danger {
+            background: #FEF0F0;
+            color: #991B1B;
+        }
+
+        .alert-warning {
+            background: #FFF7E6;
+            color: #92400E;
+        }
+
+        .alert-info {
+            background: #E5F4F5;
+            color: #075985;
+        }
+
+        /* GENERAL COMPONENTS */
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(7,59,66,.05);
+        }
+
+        .btn-success {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-success:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #4C9B9D;
+            box-shadow: 0 0 0 .2rem rgba(18,97,106,.13);
+        }
+
+        /* FOOTER */
+
+        .main-footer {
+            background: linear-gradient(120deg, #073B42, #12616A);
+            border-top: 3px solid var(--accent);
+            margin-top: auto;
+        }
+
+        .footer-heading {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            font-size: .78rem;
+            color: #D0E5E4;
+            line-height: 1.8;
+        }
+
+        .footer-link {
+            color: #D0E5E4;
+            text-decoration: none;
+            font-size: .8rem;
+            transition: color .2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .social-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(255,255,255,.12);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: .95rem;
+            transition: all .2s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            color: #C0D8D8;
+            font-size: .72rem;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar-nav {
+                align-items: stretch !important;
+            }
+
+            .user-section {
+                border-top: 1px solid rgba(255,255,255,.15);
+                margin-top: 12px;
+                padding-top: 14px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .main-content {
+                padding-top: 1.3rem;
+                padding-bottom: 2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .brand-logo {
+                width: 39px;
+                height: 39px;
+            }
+
+            .brand-subtitle {
+                font-size: .53rem;
+                letter-spacing: .6px;
+            }
+
+            .footer-text {
+                font-size: .75rem;
+            }
+
+            .footer-bottom .container > div {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2"
+           href="{% url 'diagnostics:home' %}">
+
+            <span class="brand-logo">
+                <i class="bi bi-flower1"></i>
+            </span>
+
+            <span>
+                CropCare NG
+                <span class="brand-subtitle">
+                    AI-Driven Crop Disease Predictive System
+                </span>
+            </span>
+        </a>
+
+        <button class="navbar-toggler border-0"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'diagnostics:home' %}">
+                        <i class="bi bi-house-door me-1"></i> Home
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'diagnostics:workbench' %}">
+                        <i class="bi bi-camera me-1"></i> Diagnose
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'diagnostics:history' %}">
+                        <i class="bi bi-clock-history me-1"></i> History
+                    </a>
+                </li>
+
+                {% endif %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'diagnostics:about' %}">
+                        <i class="bi bi-info-circle me-1"></i> About Us
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'diagnostics:contact' %}">
+                        <i class="bi bi-envelope me-1"></i> Contact Us
+                    </a>
+                </li>
+
+            </ul>
+
+            {% if user.is_authenticated %}
+
+            <div class="user-section d-flex flex-column flex-lg-row
+                        align-items-lg-center gap-3 ms-lg-4">
+
+                <!-- PERSONALIZED GREETING -->
+                <span class="user-label"
+                      id="userGreeting"
+                      data-first-name="{{ user.first_name|default:user.username }}">
+
+                    <i class="bi bi-person-circle"></i>
+
+                    <span id="greetingText">
+                        Hello, {{ user.first_name|default:user.username }}
+                    </span>
+                </span>
+
+                <form method="post" action="{% url 'diagnostics:logout' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-logout w-100">
+                        <i class="bi bi-box-arrow-right me-1"></i>
+                        Sign Out
+                    </button>
+                </form>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container main-content">
+
+    {% if messages %}
+    <div class="mb-4">
+
+        {% for message in messages %}
+        <div class="alert
+            {% if message.tags == 'error' %}alert-danger
+            {% elif message.tags == 'success' %}alert-success
+            {% elif message.tags == 'warning' %}alert-warning
+            {% elif message.tags == 'info' %}alert-info
+            {% else %}alert-secondary{% endif %}
+            alert-dismissible fade show d-flex align-items-center"
+            role="alert">
+
+            <i class="bi
+                {% if message.tags == 'error' %}bi-exclamation-circle-fill
+                {% elif message.tags == 'success' %}bi-check-circle-fill
+                {% elif message.tags == 'warning' %}bi-exclamation-triangle-fill
+                {% else %}bi-info-circle-fill{% endif %}
+                me-2"></i>
+
+            <div>{{ message }}</div>
+
+            <button type="button"
+                    class="btn-close ms-auto"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+        {% endfor %}
+
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+
+    <div class="container py-4">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="brand-logo" style="width:36px;height:36px;">
+                        <i class="bi bi-flower1"></i>
+                    </span>
+
+                    <h6 class="footer-heading mb-0">CropCare NG</h6>
+                </div>
+
+                <p class="footer-text mb-3">
+                    Supporting Nigerian agriculture through artificial
+                    intelligence, early crop disease identification
+                    and agricultural decision support.
+                </p>
+
+                <div class="d-flex align-items-center gap-2" aria-label="Social media links">
+                    <a href="https://facebook.com/bmoses105" target="_blank" rel="noopener noreferrer"
+                       class="social-btn" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer"
+                       class="social-btn" aria-label="X (Twitter)">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a href="https://instagram.com/bmoses105" target="_blank" rel="noopener noreferrer"
+                       class="social-btn" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                       class="social-btn" aria-label="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                    <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer"
+                       class="social-btn" aria-label="WhatsApp">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="footer-heading mb-3">Important Advisory Notice</h6>
+
+                <p class="footer-text mb-0">
+                    AI predictions are decision-support aids and do not
+                    replace qualified agronomists or agricultural
+                    extension officers. Always seek expert guidance
+                    before applying disease treatment.
+                </p>
+            </div>
+
+            <div class="col-md-2">
+                <h6 class="footer-heading mb-3">Supported Crops</h6>
+
+                <ul class="list-unstyled footer-text mb-0">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill me-1 text-warning"></i> Cassava</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill me-1 text-warning"></i> Maize</li>
+                    <li><i class="bi bi-check-circle-fill me-1 text-warning"></i> Tomato</li>
+                </ul>
+            </div>
+
+            <div class="col-md-2">
+                <h6 class="footer-heading mb-3">Quick Links &amp; Legal</h6>
+
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <a href="{% url 'diagnostics:about' %}" class="footer-link">About Us</a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="{% url 'diagnostics:contact' %}" class="footer-link">Contact Us</a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="{% url 'diagnostics:workbench' %}" class="footer-link">Crop Diagnosis</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-bottom py-3">
+        <div class="container d-flex flex-column flex-sm-row
+                    justify-content-between align-items-center gap-2">
+
+            <span>
+                &copy; {% now "Y" %} CropCare NG. All Rights Reserved.
+            </span>
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="{% url 'diagnostics:terms' %}"
+                   class="footer-link"
+                   data-popup-target="termsPopupModal">Terms &amp; Conditions</a>
+
+                <a href="{% url 'diagnostics:privacy' %}"
+                   class="footer-link"
+                   data-popup-target="privacyPopupModal">Privacy Policy</a>
+
+                <span>
+                    <i class="bi bi-leaf-fill me-1"></i>
+                    AI-Driven Agricultural Support System
+                </span>
+            </div>
+        </div>
+    </div>
+
+</footer>
+
+<!-- TERMS & CONDITIONS POPUP MODAL -->
+<div class="modal fade" id="termsPopupModal" tabindex="-1"
+     aria-labelledby="termsPopupLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+
+            <div class="modal-header"
+                 style="background-color: var(--primary-dark); color: #fff;">
+
+                <h5 class="modal-title fw-bold" id="termsPopupLabel">
+                    <i class="bi bi-file-text me-2 text-warning"></i>
+                    Terms &amp; Conditions — CropCare NG
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+
+                <p class="text-muted small mb-3">Effective Date: December 2026</p>
+
+                <div class="alert alert-warning py-2 px-3 small mb-3" role="alert">
+                    <strong>Advisory Disclaimer:</strong>
+                    CropCare NG provides AI-assisted leaf disease screening
+                    for Cassava, Maize, and Tomato as a decision-support tool
+                    and does not replace qualified agronomists or extension officers.
+                </div>
+
+                <h6 class="fw-bold mt-3" style="color: var(--primary-dark);">
+                    1. Acceptable Use
+                </h6>
+                <p class="text-muted small">
+                    Use CropCare NG lawfully for agricultural screening,
+                    learning, and extension support without uploading prohibited
+                    content or disrupting service operations.
+                </p>
+
+                <h6 class="fw-bold mt-3" style="color: var(--primary-dark);">
+                    2. Treatment Guidance
+                </h6>
+                <p class="text-muted small">
+                    Predictions, confidence scores, and treatment notes are
+                    informational aids. Always confirm field practices and
+                    inputs with a qualified agronomist or extension officer.
+                </p>
+
+                <h6 class="fw-bold mt-3" style="color: var(--primary-dark);">
+                    3. Accounts &amp; Scans
+                </h6>
+                <p class="text-muted small mb-0">
+                    Keep your account credentials secure and ensure you have
+                    rights to upload submitted leaf photographs.
+                </p>
+
+            </div>
+
+            <div class="modal-footer bg-light">
+                <a href="{% url 'diagnostics:terms' %}"
+                   class="btn btn-outline-secondary btn-sm">
+                    Open Full Page
+                </a>
+
+                <button type="button" class="btn btn-success btn-sm px-3"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- PRIVACY POLICY POPUP MODAL -->
+<div class="modal fade" id="privacyPopupModal" tabindex="-1"
+     aria-labelledby="privacyPopupLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+
+            <div class="modal-header"
+                 style="background-color: var(--primary-dark); color: #fff;">
+
+                <h5 class="modal-title fw-bold" id="privacyPopupLabel">
+                    <i class="bi bi-shield-lock me-2 text-warning"></i>
+                    Privacy Policy — CropCare NG
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+
+                <p class="text-muted small mb-3">Effective Date: December 2026</p>
+
+                <p class="text-muted small">
+                    CropCare NG protects personal account details, leaf images
+                    submitted for Cassava, Maize, and Tomato screening, and
+                    saved diagnostic logs.
+                </p>
+
+                <h6 class="fw-bold mt-3" style="color: var(--primary-dark);">
+                    1. Information Collected
+                </h6>
+                <p class="text-muted small">
+                    Account profile details (username, email, name, phone,
+                    role, and state or farming area), uploaded leaf photographs,
+                    prediction results, and session data.
+                </p>
+
+                <h6 class="fw-bold mt-3" style="color: var(--primary-dark);">
+                    2. How Data Is Used
+                </h6>
+                <p class="text-muted small">
+                    Images are preprocessed for disease classification, saved
+                    to your scan history, and used to maintain system reliability
+                    and support.
+                </p>
+
+                <h6 class="fw-bold mt-3" style="color: var(--primary-dark);">
+                    3. Retention &amp; Contact
+                </h6>
+                <p class="text-muted small mb-0">
+                    Records stay available in your account history unless
+                    removed or managed by an administrator. Reach out via
+                    Contact Us for questions about your account data.
+                </p>
+
+            </div>
+
+            <div class="modal-footer bg-light">
+                <a href="{% url 'diagnostics:privacy' %}"
+                   class="btn btn-outline-secondary btn-sm">
+                    Open Full Page
+                </a>
+
+                <button type="button" class="btn btn-success btn-sm px-3"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- CUSTOM JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ==========================================
+    // 1. PERSONALIZED TIME-BASED GREETING
+    // ==========================================
+
+    const greetingElement = document.getElementById("userGreeting");
+    const greetingText = document.getElementById("greetingText");
+
+    if (greetingElement && greetingText) {
+
+        const firstName =
+            greetingElement.dataset.firstName?.trim() || "User";
+
+        const currentHour = new Date().getHours();
+
+        let greeting;
+
+        if (currentHour >= 5 && currentHour < 12) {
+            greeting = "Good morning";
+        } else if (currentHour >= 12 && currentHour < 17) {
+            greeting = "Good afternoon";
+        } else if (currentHour >= 17 && currentHour < 21) {
+            greeting = "Good evening";
+        } else {
+            greeting = "Hello";
+        }
+
+        greetingText.textContent = `${greeting}, ${firstName}`;
+    }
+
+
+    // ==========================================
+    // 2. TERMS & PRIVACY POLICY POPUPS
+    // ==========================================
+
+    const popupTriggers = document.querySelectorAll("[data-popup-target]");
+
+    popupTriggers.forEach(function (trigger) {
+
+        trigger.addEventListener("click", function (event) {
+
+            const modalId = trigger.getAttribute("data-popup-target");
+            const modalElement = document.getElementById(modalId);
+
+            if (!modalElement || !window.bootstrap) {
+                return;
+            }
+
+            event.preventDefault();
+
+            const modalInstance =
+                bootstrap.Modal.getOrCreateInstance(modalElement);
+
+            modalInstance.show();
+        });
+    });
+
+
+    // ==========================================
+    // 3. RESTORE FOCUS AFTER CLOSING MODALS
+    // ==========================================
+
+    document.querySelectorAll(".modal").forEach(function (modalElement) {
+
+        modalElement.addEventListener("hidden.bs.modal", function () {
+
+            const modalId = modalElement.id;
+
+            const trigger = document.querySelector(
+                `[data-popup-target="${modalId}"]`
+            );
+
+            if (trigger) {
+                trigger.focus();
+            }
+        });
+    });
+
+});
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

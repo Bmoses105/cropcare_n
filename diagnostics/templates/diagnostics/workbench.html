@@ -1,0 +1,1247 @@
+{% extends "diagnostics/base.html" %}
+
+{% block title %}Diagnosis Workbench | CropCare NG{% endblock %}
+
+{% block extra_css %}
+<style>
+    .workbench-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .page-eyebrow {
+        color: #08764c;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+    }
+
+    .workbench-title {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 800;
+        color: #173d2d;
+        letter-spacing: -.8px;
+    }
+
+    .workbench-subtitle {
+        color: #64748b;
+        font-size: .9rem;
+        line-height: 1.7;
+        max-width: 650px;
+    }
+
+    .workbench-card {
+        background: #fff;
+        border: 1px solid #e5eee8;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, .04);
+        height: 100%;
+    }
+
+    .card-heading {
+        font-size: 1rem;
+        font-weight: 750;
+        color: #173d2d;
+    }
+
+    .card-description {
+        font-size: .8rem;
+        color: #64748b;
+    }
+
+    /* Upload Area */
+    .upload-zone {
+        border: 2px dashed #a7d7bb;
+        background: #f5fbf7;
+        border-radius: 15px;
+        padding: 35px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all .2s ease;
+        min-height: 240px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.drag-active {
+        border-color: #08764c;
+        background: #eaf7ef;
+    }
+
+    .upload-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        background: #dff4e7;
+        color: #08764c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+
+    .upload-title {
+        font-size: .98rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .upload-description {
+        font-size: .78rem;
+        color: #64748b;
+        margin-bottom: 15px;
+    }
+
+    .upload-hint {
+        font-size: .72rem;
+        color: #84918b;
+        margin-top: 12px;
+    }
+
+    .upload-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn-crop {
+        background: #08764c;
+        border: 1px solid #08764c;
+        color: #fff;
+        border-radius: 9px;
+        padding: 10px 18px;
+        font-size: .82rem;
+        font-weight: 650;
+    }
+
+    .btn-crop:hover {
+        background: #065b3b;
+        color: white;
+    }
+
+    .btn-camera {
+        background: white;
+        border: 1px solid #d5e0d8;
+        color: #334155;
+        border-radius: 9px;
+        padding: 10px 18px;
+        font-size: .82rem;
+        font-weight: 650;
+    }
+
+    .btn-camera:hover {
+        background: #f0fdf4;
+        border-color: #08764c;
+        color: #08764c;
+    }
+
+    /* Image Preview */
+    .preview-container {
+        background: #f8faf9;
+        border: 1px solid #e5eee8;
+        border-radius: 13px;
+        padding: 15px;
+        text-align: center;
+    }
+
+    .preview-image {
+        display: block;
+        max-width: 100%;
+        max-height: 300px;
+        object-fit: contain;
+        margin: auto;
+        border-radius: 10px;
+        background: white;
+    }
+
+    .file-information {
+        font-size: .78rem;
+        color: #64748b;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .remove-image {
+        font-size: .78rem;
+        font-weight: 600;
+        color: #dc2626;
+        background: transparent;
+        border: none;
+        margin-top: 8px;
+    }
+
+    .remove-image:hover {
+        text-decoration: underline;
+    }
+
+    /* Notes */
+    .form-label-custom {
+        color: #334155;
+        font-size: .83rem;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .form-control-custom {
+        border: 1px solid #dce5df;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: .85rem;
+    }
+
+    .form-control-custom:focus {
+        border-color: #08764c;
+        box-shadow: 0 0 0 .2rem rgba(8, 118, 76, .10);
+    }
+
+    .analyze-button {
+        background: linear-gradient(110deg, #08764c, #065b3b);
+        color: white;
+        border: none;
+        width: 100%;
+        border-radius: 10px;
+        padding: 14px;
+        font-size: .9rem;
+        font-weight: 700;
+        transition: all .2s ease;
+    }
+
+    .analyze-button:hover:not(:disabled) {
+        background: #064e35;
+        transform: translateY(-1px);
+        box-shadow: 0 5px 14px rgba(8, 118, 76, .15);
+    }
+
+    .analyze-button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    /* Sidebar */
+    .info-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #e5f5eb;
+        color: #08764c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .crop-name {
+        font-size: .83rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .crop-disease {
+        font-size: .75rem;
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .tip-card {
+        background: #fffbeb;
+        border: 1px solid #fde6a7;
+    }
+
+    .tip-card .card-heading {
+        color: #854d0e;
+    }
+
+    .tip-list {
+        padding-left: 18px;
+        margin-bottom: 0;
+    }
+
+    .tip-list li {
+        font-size: .76rem;
+        color: #854d0e;
+        line-height: 1.7;
+        margin-bottom: 5px;
+    }
+
+    .recent-item {
+        display: block;
+        padding: 12px;
+        border: 1px solid #edf1ed;
+        background: #fafcfb;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all .2s ease;
+        margin-bottom: 9px;
+    }
+
+    .recent-item:hover {
+        border-color: #9dd8b4;
+        background: #f2fbf5;
+    }
+
+    .recent-disease {
+        font-size: .78rem;
+        font-weight: 700;
+        color: #334155;
+    }
+
+    .recent-confidence {
+        font-size: .77rem;
+        font-weight: 700;
+        color: #08764c;
+    }
+
+    .recent-meta {
+        color: #94a3b8;
+        font-size: .7rem;
+        margin-top: 5px;
+    }
+
+    .section-divider {
+        border-top: 1px solid #edf1ed;
+        margin: 20px 0;
+    }
+
+    @media (max-width: 767px) {
+        .upload-zone {
+            padding: 28px 14px;
+            min-height: 220px;
+        }
+
+        .upload-actions {
+            width: 100%;
+        }
+
+        .upload-actions button {
+            flex: 1;
+        }
+
+        .workbench-card {
+            border-radius: 13px;
+        }
+
+        .analyze-button {
+            padding: 13px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid px-0">
+
+    <!-- PAGE HEADER -->
+    <div class="workbench-header">
+
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center gap-3">
+
+            <div>
+                <div class="page-eyebrow mb-2">
+                    <i class="bi bi-grid-1x2-fill me-1"></i>
+                    AI Diagnostic Centre
+                </div>
+
+                <h1 class="workbench-title mb-2">
+                    Crop Leaf Health Check
+                </h1>
+
+                <p class="workbench-subtitle mb-0">
+                    Upload or capture a clear photograph of a single
+                    crop leaf to identify possible diseases early
+                    and obtain relevant agricultural guidance.
+                </p>
+            </div>
+
+            <span class="badge rounded-pill text-bg-success px-3 py-2">
+                <i class="bi bi-shield-check me-1"></i>
+                AI-Powered Screening
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD -->
+    <div class="row g-4">
+
+        <!-- LEFT: IMAGE UPLOAD AND DIAGNOSIS -->
+        <div class="col-lg-8">
+
+            <div class="workbench-card p-3 p-md-4">
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+
+                    <div class="info-icon">
+                        <i class="bi bi-camera"></i>
+                    </div>
+
+                    <div>
+                        <h2 class="card-heading mb-1">
+                            Upload Crop Leaf Image
+                        </h2>
+
+                        <p class="card-description mb-0">
+                            Provide a clear image for AI analysis.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <form method="post"
+                      enctype="multipart/form-data"
+                      id="diagnosisForm">
+
+                    {% csrf_token %}
+
+                    <!-- IMPORTANT: Keep both inputs hidden -->
+                    <input type="file"
+                           name="leaf_image"
+                           id="fileInput"
+                           accept="image/jpeg,image/png,image/webp"
+                           class="d-none"
+                           required>
+
+                    <!-- UPLOAD ERROR -->
+                    <div id="uploadError"
+                         class="alert alert-danger d-none mb-3"
+                         role="alert">
+                        <i class="bi bi-exclamation-circle-fill me-2"></i>
+                        <span id="uploadErrorText"></span>
+                    </div>
+
+
+                    <!-- UPLOAD AREA -->
+                    <div id="dropZone" class="upload-zone mb-3">
+
+                        <!-- EMPTY STATE -->
+                        <div id="placeholderView">
+
+                            <div class="upload-icon mx-auto">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+
+                            <h3 class="upload-title">
+                                Drag and drop your leaf photo here
+                            </h3>
+
+                            <p class="upload-description">
+                                Or select an image from your device
+                            </p>
+
+                            <div class="upload-actions">
+
+                                <button type="button"
+                                        id="chooseFileBtn"
+                                        class="btn btn-crop">
+                                    <i class="bi bi-folder2-open me-1"></i>
+                                    Choose Image
+                                </button>
+
+                                <button type="button"
+                                        id="takePhotoBtn"
+                                        class="btn btn-camera">
+                                    <i class="bi bi-camera-fill me-1"></i>
+                                    Take Photo
+                                </button>
+
+                            </div>
+
+                            <p class="upload-hint mb-0">
+                                JPG, PNG or WEBP · Maximum 10 MB
+                            </p>
+
+                        </div>
+
+
+                        <!-- IMAGE PREVIEW -->
+                        <div id="previewView" class="d-none w-100">
+
+                            <div class="d-flex align-items-center
+                                        justify-content-center gap-2 mb-3">
+
+                                <i class="bi bi-check-circle-fill text-success"></i>
+
+                                <span class="fw-semibold text-success small">
+                                    Image selected successfully
+                                </span>
+
+                            </div>
+
+                            <div class="preview-container">
+
+                                <img id="previewImg"
+                                     src=""
+                                     alt="Selected crop leaf preview"
+                                     class="preview-image">
+
+                                <p id="fileNameLabel"
+                                   class="file-information mb-0"></p>
+
+                                <button type="button"
+                                        id="clearImageBtn"
+                                        class="remove-image">
+
+                                    <i class="bi bi-trash3 me-1"></i>
+                                    Remove and choose another photo
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- IMAGE INSTRUCTION -->
+                    <div class="d-flex align-items-start gap-2 mb-4">
+
+                        <i class="bi bi-info-circle-fill text-success mt-1"></i>
+
+                        <p class="small text-secondary mb-0">
+                            For better results, photograph one leaf in
+                            natural daylight. The image will be prepared
+                            for the model's 224 × 224 pixel input.
+                        </p>
+
+                    </div>
+
+
+                    <div class="section-divider"></div>
+
+
+                    <!-- OPTIONAL FIELD NOTE -->
+                    <div class="mb-4">
+
+                        <label for="notes" class="form-label-custom">
+                            <i class="bi bi-geo-alt me-1 text-success"></i>
+                            Optional Field / Plot Note
+                        </label>
+
+                        <input type="text"
+                               name="notes"
+                               id="notes"
+                               class="form-control form-control-custom"
+                               placeholder="e.g. North plot, early yellowing on lower leaves">
+
+                        <div class="form-text">
+                            Add the farm location, plot number or any
+                            observations about the crop.
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <button type="submit"
+                            id="submitBtn"
+                            class="analyze-button">
+
+                        <i class="bi bi-search me-2"></i>
+                        Analyze Leaf Image
+
+                    </button>
+
+                    <p class="text-center text-secondary small mt-3 mb-0">
+                        <i class="bi bi-shield-lock me-1"></i>
+                        Your image is submitted securely for diagnosis.
+                    </p>
+
+
+                </form>
+
+                <!-- LIVE CAMERA MODAL -->
+                <div class="modal fade" id="liveCameraModal"
+                     tabindex="-1" aria-labelledby="liveCameraTitle"
+                     aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content border-0 rounded-4 shadow">
+                            <div class="modal-header text-white"
+                                 style="background:#073B42;">
+                                <h5 class="modal-title fw-bold"
+                                    id="liveCameraTitle">
+                                    <i class="bi bi-camera-video me-2 text-warning"></i>
+                                    Live Crop Camera
+                                </h5>
+                                <button type="button"
+                                        class="btn-close btn-close-white"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="modal-body p-3">
+                                <div class="bg-dark rounded-3 overflow-hidden text-center">
+                                    <video id="liveCamera"
+                                           autoplay
+                                           muted
+                                           playsinline
+                                           style="display:block;width:100%;max-height:65vh;object-fit:contain;">
+                                    </video>
+                                </div>
+
+                                <canvas id="cameraCanvas" class="d-none"></canvas>
+
+                                <div id="cameraError"
+                                     class="alert alert-danger d-none mt-3 mb-0"
+                                     role="alert">
+                                    <i class="bi bi-exclamation-circle me-2"></i>
+                                    <span id="cameraErrorText"></span>
+                                </div>
+
+                                <p class="small text-secondary text-center mt-3 mb-0">
+                                    Position one crop leaf clearly in front of the camera.
+                                    Ensure the leaf is well-lit before taking the photograph.
+                                </p>
+                            </div>
+
+                            <div class="modal-footer justify-content-center">
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-success px-4"
+                                        id="capturePhotoBtn"
+                                        disabled>
+                                    <i class="bi bi-camera-fill me-2"></i>
+                                    Capture Photo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="col-lg-4">
+
+            <div class="d-flex flex-column gap-4">
+
+
+                <!-- SUPPORTED CROPS -->
+                <div class="workbench-card p-3 p-md-4">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+
+                        <div class="info-icon">
+                            <i class="bi bi-flower2"></i>
+                        </div>
+
+                        <div>
+                            <h2 class="card-heading mb-1">
+                                Supported Crops
+                            </h2>
+
+                            <p class="card-description mb-0">
+                                Available diagnostic categories
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <div class="crop-name mb-1">
+                            <i class="bi bi-check-circle-fill text-success me-1"></i>
+                            Cassava
+                        </div>
+
+                        <p class="crop-disease mb-0">
+                            Mosaic Disease (CMD), Brown Streak (CBSD),
+                            Healthy
+                        </p>
+
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <div class="mb-3">
+
+                        <div class="crop-name mb-1">
+                            <i class="bi bi-check-circle-fill text-success me-1"></i>
+                            Maize
+                        </div>
+
+                        <p class="crop-disease mb-0">
+                            Southern Rust, Northern Corn Leaf Blight,
+                            Healthy
+                        </p>
+
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <div>
+
+                        <div class="crop-name mb-1">
+                            <i class="bi bi-check-circle-fill text-success me-1"></i>
+                            Tomato
+                        </div>
+
+                        <p class="crop-disease mb-0">
+                            Early Blight, Late Blight, Healthy
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHOTOGRAPHY TIPS -->
+                <div class="workbench-card tip-card p-3 p-md-4">
+
+                    <div class="d-flex align-items-center gap-2 mb-3">
+
+                        <i class="bi bi-lightbulb-fill text-warning fs-5"></i>
+
+                        <h2 class="card-heading mb-0">
+                            Tips for Clear Field Photos
+                        </h2>
+
+                    </div>
+
+                    <ul class="tip-list">
+
+                        <li>
+                            Photograph a single leaf clearly in natural daylight.
+                        </li>
+
+                        <li>
+                            Avoid harsh glare and deep shadows.
+                        </li>
+
+                        <li>
+                            Keep the camera steady to capture leaf details.
+                        </li>
+
+                        <li>
+                            Ensure the affected area is visible.
+                        </li>
+
+                        <li>
+                            Avoid blurry or excessively distant images.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- RECENT SCANS -->
+                <div class="workbench-card p-3 p-md-4">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center mb-3">
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <div class="info-icon">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+
+                            <div>
+                                <h2 class="card-heading mb-0">
+                                    Recent Scans
+                                </h2>
+
+                                <small class="text-secondary">
+                                    {{ total_scans }} total scans
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <a href="{% url 'diagnostics:history' %}"
+                           class="small text-success fw-semibold text-decoration-none">
+
+                            View all
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+
+                    {% if recent_logs %}
+
+                        {% for item in recent_logs %}
+
+                            <a href="{% url 'diagnostics:result' item.pk %}"
+                               class="recent-item">
+
+                                <div class="d-flex justify-content-between
+                                            align-items-start gap-2">
+
+                                    <span class="recent-disease">
+                                        {{ item.disease_found }}
+                                    </span>
+
+                                    <span class="recent-confidence">
+                                        {{ item.confidence|floatformat:1 }}%
+                                    </span>
+
+                                </div>
+
+                                <div class="recent-meta">
+
+                                    <i class="bi bi-flower1 me-1"></i>
+                                    {{ item.crop_name }}
+
+                                    <span class="mx-1">•</span>
+
+                                    <i class="bi bi-calendar3 me-1"></i>
+                                    {{ item.created_at|date:"M d, H:i" }}
+
+                                </div>
+
+                            </a>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="text-center py-4">
+
+                            <i class="bi bi-journal-medical
+                                      text-secondary fs-2"></i>
+
+                            <p class="small text-secondary mt-2 mb-1">
+                                No leaf scans recorded yet.
+                            </p>
+
+                            <p class="text-secondary"
+                               style="font-size:.7rem;">
+                                Your diagnosis history will appear here.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ADVISORY -->
+                <div class="rounded-3 p-3"
+                     style="background:#eaf7ef;border:1px solid #ccebd8;">
+
+                    <div class="d-flex align-items-start gap-2">
+
+                        <i class="bi bi-shield-check
+                                  text-success fs-5"></i>
+
+                        <div>
+
+                            <h6 class="fw-bold text-success mb-1">
+                                Agricultural Advisory
+                            </h6>
+
+                            <p class="small text-secondary mb-0">
+                                AI predictions support early screening
+                                and decision-making. Consult a qualified
+                                agricultural expert before taking
+                                treatment decisions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- IMAGE UPLOAD AND LIVE CAMERA JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Existing upload elements
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const chooseFileBtn = document.getElementById("chooseFileBtn");
+    const takePhotoBtn = document.getElementById("takePhotoBtn");
+    const clearImageBtn = document.getElementById("clearImageBtn");
+    const placeholderView = document.getElementById("placeholderView");
+    const previewView = document.getElementById("previewView");
+    const previewImg = document.getElementById("previewImg");
+    const fileNameLabel = document.getElementById("fileNameLabel");
+    const form = document.getElementById("diagnosisForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const uploadError = document.getElementById("uploadError");
+    const uploadErrorText = document.getElementById("uploadErrorText");
+
+    // Live camera elements
+    const cameraModalElement = document.getElementById("liveCameraModal");
+    const liveCamera = document.getElementById("liveCamera");
+    const cameraCanvas = document.getElementById("cameraCanvas");
+    const capturePhotoBtn = document.getElementById("capturePhotoBtn");
+    const cameraError = document.getElementById("cameraError");
+    const cameraErrorText = document.getElementById("cameraErrorText");
+
+    const MAX_SIZE = 10 * 1024 * 1024;
+    const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+    let previewUrl = null;
+    let isSubmitting = false;
+    let cameraStream = null;
+    let cameraModal = null;
+
+    // Stop early if an essential template element is missing.
+    const requiredElements = [
+        dropZone, fileInput, chooseFileBtn, takePhotoBtn, clearImageBtn,
+        placeholderView, previewView, previewImg, fileNameLabel,
+        form, submitBtn, uploadError, uploadErrorText,
+        cameraModalElement, liveCamera, cameraCanvas,
+        capturePhotoBtn, cameraError, cameraErrorText
+    ];
+
+    if (requiredElements.some(element => !element)) {
+        console.error("CropCare NG: One or more upload/camera elements are missing. Check the element IDs in workbench.html.");
+        return;
+    }
+
+    if (window.bootstrap && bootstrap.Modal) {
+        cameraModal = bootstrap.Modal.getOrCreateInstance(cameraModalElement);
+    } else {
+        console.error("CropCare NG: Bootstrap JavaScript is not loaded. Check diagnostics/base.html.");
+    }
+
+    function showError(message) {
+        uploadErrorText.textContent = message;
+        uploadError.classList.remove("d-none");
+    }
+
+    function clearError() {
+        uploadError.classList.add("d-none");
+        uploadErrorText.textContent = "";
+    }
+
+    function showCameraError(message) {
+        cameraErrorText.textContent = message;
+        cameraError.classList.remove("d-none");
+    }
+
+    function clearCameraError() {
+        cameraError.classList.add("d-none");
+        cameraErrorText.textContent = "";
+    }
+
+    function validateFile(file) {
+        if (!file) {
+            showError("Please select a crop leaf photograph.");
+            return false;
+        }
+
+        if (!ALLOWED_TYPES.includes(file.type)) {
+            showError("Invalid image format. Please select JPG, PNG or WEBP.");
+            return false;
+        }
+
+        if (file.size > MAX_SIZE) {
+            showError("Image size exceeds 10 MB. Please choose a smaller image.");
+            return false;
+        }
+
+        if (file.size === 0) {
+            showError("The selected image is empty. Please choose another image.");
+            return false;
+        }
+
+        return true;
+    }
+
+    function showPreview(file) {
+        clearError();
+
+        if (!validateFile(file)) {
+            fileInput.value = "";
+            return;
+        }
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = URL.createObjectURL(file);
+        previewImg.src = previewUrl;
+        fileNameLabel.textContent =
+            file.name + " (" + (file.size / 1024).toFixed(0) + " KB)";
+
+        placeholderView.classList.add("d-none");
+        previewView.classList.remove("d-none");
+    }
+
+    // Put both uploaded images and captured camera photos into the
+    // same Django form field: name="leaf_image".
+    function setFile(file) {
+        if (!file || !validateFile(file)) {
+            return;
+        }
+
+        try {
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            fileInput.files = dataTransfer.files;
+            showPreview(file);
+        } catch (error) {
+            console.error("Unable to attach image to form:", error);
+            showError("Unable to load this image. Please try selecting it again.");
+        }
+    }
+
+    // Open the normal file chooser.
+    chooseFileBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        fileInput.click();
+    });
+
+    // Open the live camera modal.
+    takePhotoBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+
+        if (!cameraModal) {
+            showError("The camera window could not be opened because Bootstrap did not load.");
+            return;
+        }
+
+        clearCameraError();
+        cameraModal.show();
+    });
+
+    // Start the camera only after the modal has opened.
+    async function startCamera() {
+        clearCameraError();
+        capturePhotoBtn.disabled = true;
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showCameraError(
+                "Live camera access is not supported by this browser or page. " +
+                "Open the site using HTTPS or localhost, or choose an image from your device."
+            );
+            return;
+        }
+
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: "environment" },
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                },
+                audio: false
+            });
+
+            liveCamera.srcObject = cameraStream;
+            await liveCamera.play();
+            capturePhotoBtn.disabled = false;
+        } catch (error) {
+            console.error("Camera access error:", error);
+
+            let message = "The camera could not be started. Please check your camera connection and permissions.";
+
+            if (error.name === "NotAllowedError" || error.name === "PermissionDeniedError") {
+                message = "Camera permission was denied. Allow camera access in your browser settings, then try again.";
+            } else if (error.name === "NotFoundError" || error.name === "DevicesNotFoundError") {
+                message = "No camera was found on this device.";
+            } else if (error.name === "NotReadableError" || error.name === "TrackStartError") {
+                message = "The camera may already be in use by another application. Close that application and try again.";
+            } else if (error.name === "OverconstrainedError") {
+                message = "The requested camera settings are unavailable. Try another camera or browser.";
+            } else if (error.name === "SecurityError") {
+                message = "The browser blocked camera access. Use HTTPS or localhost.";
+            }
+
+            showCameraError(message);
+        }
+    }
+
+    function stopCamera() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+
+        liveCamera.pause();
+        liveCamera.srcObject = null;
+        capturePhotoBtn.disabled = true;
+    }
+
+    cameraModalElement.addEventListener("shown.bs.modal", function () {
+        startCamera();
+    });
+
+    cameraModalElement.addEventListener("hidden.bs.modal", function () {
+        stopCamera();
+        clearCameraError();
+    });
+
+    // Capture a still frame from the live video and attach it to fileInput.
+    capturePhotoBtn.addEventListener("click", function () {
+        if (!cameraStream || !liveCamera.videoWidth || !liveCamera.videoHeight) {
+            showCameraError("The camera is not ready yet. Please wait for the video to appear.");
+            return;
+        }
+
+        const width = liveCamera.videoWidth;
+        const height = liveCamera.videoHeight;
+        cameraCanvas.width = width;
+        cameraCanvas.height = height;
+
+        const context = cameraCanvas.getContext("2d");
+        if (!context) {
+            showCameraError("Unable to capture the image. Please try again.");
+            return;
+        }
+
+        context.drawImage(liveCamera, 0, 0, width, height);
+        capturePhotoBtn.disabled = true;
+
+        cameraCanvas.toBlob(function (blob) {
+            if (!blob) {
+                capturePhotoBtn.disabled = false;
+                showCameraError("The photo could not be created. Please try again.");
+                return;
+            }
+
+            const capturedFile = new File(
+                [blob],
+                "cropcare_leaf_" + Date.now() + ".jpg",
+                {
+                    type: "image/jpeg",
+                    lastModified: Date.now()
+                }
+            );
+
+            if (!validateFile(capturedFile)) {
+                capturePhotoBtn.disabled = false;
+                return;
+            }
+
+            setFile(capturedFile);
+            cameraModal.hide();
+        }, "image/jpeg", 0.90);
+    });
+
+    // Display a selected file from the computer/device.
+    fileInput.addEventListener("change", function () {
+        if (fileInput.files.length > 0) {
+            showPreview(fileInput.files[0]);
+        }
+    });
+
+    // Click the empty upload area to select an image.
+    dropZone.addEventListener("click", function (event) {
+        if (
+            previewView.classList.contains("d-none") &&
+            (event.target === dropZone || event.target === placeholderView)
+        ) {
+            fileInput.click();
+        }
+    });
+
+    // Remove the selected image and reset the preview.
+    clearImageBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        fileInput.value = "";
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        previewImg.src = "";
+        previewView.classList.add("d-none");
+        placeholderView.classList.remove("d-none");
+        clearError();
+    });
+
+    // Drag-and-drop styling.
+    ["dragenter", "dragover"].forEach(function (eventName) {
+        dropZone.addEventListener(eventName, function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            dropZone.classList.add("drag-active");
+        });
+    });
+
+    ["dragleave", "drop"].forEach(function (eventName) {
+        dropZone.addEventListener(eventName, function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            dropZone.classList.remove("drag-active");
+        });
+    });
+
+    // Receive a dropped image.
+    dropZone.addEventListener("drop", function (event) {
+        const files = event.dataTransfer.files;
+        if (files.length > 0) {
+            setFile(files[0]);
+        }
+    });
+
+    // Validate the image before submitting it to Django.
+    form.addEventListener("submit", function (event) {
+        clearError();
+
+        if (isSubmitting) {
+            event.preventDefault();
+            return;
+        }
+
+        if (!fileInput.files.length) {
+            event.preventDefault();
+            showError("Please select or capture a crop leaf photo.");
+            dropZone.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+        }
+
+        if (!validateFile(fileInput.files[0])) {
+            event.preventDefault();
+            return;
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML =
+            '<span class="spinner-border spinner-border-sm me-2"></span>' +
+            'Analyzing Leaf Image...';
+    });
+
+    // Release the preview object URL when leaving the page.
+    window.addEventListener("beforeunload", function () {
+        stopCamera();
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,883 @@
+
+{% extends "diagnostics/base.html" %}
+{% load static %}
+
+{% block title %}Home | CropCare NG - AI Crop Disease Predictive System{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* HERO SECTION */
+.hero-section {
+    position: relative;
+    min-height: 490px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7,59,66,.94),
+            rgba(18,97,106,.78),
+            rgba(7,59,66,.25)
+        ),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=90");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 680px;
+    padding: 65px 50px;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.hero-content p {
+    font-size: 1.05rem;
+    color: #E0F2F1;
+    line-height: 1.8;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: #F59E0B;
+    color: #073B42;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.btn-hero {
+    background: #F59E0B;
+    color: #073B42;
+    border: 2px solid #F59E0B;
+    padding: 13px 25px;
+    font-weight: 700;
+    border-radius: 9px;
+}
+
+.btn-hero:hover {
+    background: white;
+    border-color: white;
+    color: #073B42;
+}
+
+.btn-outline-hero {
+    color: white;
+    border: 1px solid rgba(255,255,255,.8);
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.btn-outline-hero:hover {
+    background: white;
+    color: #073B42;
+}
+
+
+/* SECTION HEADINGS */
+.section-heading {
+    color: #073B42;
+    font-weight: 800;
+}
+
+.section-subtitle {
+    color: #64748b;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.heading-line {
+    width: 65px;
+    height: 4px;
+    background: #F59E0B;
+    border-radius: 5px;
+    margin: 14px auto 18px;
+}
+
+
+/* FEATURE CARDS */
+.feature-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #DCE9E8;
+    border-radius: 15px;
+    padding: 28px 22px;
+    transition: .25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(7,59,66,.10);
+}
+
+.feature-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #D9F0EF;
+    color: #12616A;
+    border-radius: 14px;
+    font-size: 1.7rem;
+    margin-bottom: 18px;
+}
+
+
+/* CROP CARDS */
+.crop-card {
+    background: white;
+    border: 1px solid #DCE9E8;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 100%;
+    transition: .25s ease;
+}
+
+.crop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(7,59,66,.10);
+}
+
+.crop-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.crop-card-body {
+    padding: 22px;
+}
+
+.crop-label {
+    display: inline-block;
+    background: #E5F3F1;
+    color: #12616A;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 20px;
+}
+
+
+/* HOW IT WORKS */
+.process-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #12616A;
+    color: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+}
+
+
+/* TECHNOLOGY SECTION */
+.technology-section {
+    background: linear-gradient(120deg,#073B42,#12616A);
+    border-radius: 18px;
+    color: white;
+}
+
+
+/* CTA */
+.cta-section {
+    background: #E5F3F1;
+    border: 1px solid #C9E4E0;
+    border-radius: 18px;
+}
+
+
+/* MOBILE */
+@media(max-width:767.98px) {
+
+    .hero-section {
+        min-height: 450px;
+        background-position: center;
+    }
+
+    .hero-content {
+        padding: 40px 23px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.25rem;
+    }
+
+    .hero-content p {
+        font-size: .93rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .crop-card img {
+        height: 190px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ==============================
+     HERO SECTION
+================================ -->
+
+<section class="hero-section mb-5">
+
+    <div class="hero-content">
+
+        <span class="hero-badge mb-4">
+            <i class="bi bi-leaf-fill me-1"></i>
+            SMART AGRICULTURE • HEALTHIER CROPS
+        </span>
+
+        <h1 class="mb-4">
+            Protect Your Crops With
+            <span style="color:#FBBF24;">
+                Artificial Intelligence
+            </span>
+        </h1>
+
+        <p class="mb-4">
+            Identify selected crop diseases early using
+            AI-powered leaf image analysis. CropCare NG
+            supports Nigerian farmers with intelligent
+            agricultural information for better decision-making.
+        </p>
+
+        <div class="hero-buttons d-flex flex-wrap gap-3">
+
+            <a href="{% url 'diagnostics:workbench' %}"
+               class="btn btn-hero">
+
+                <i class="bi bi-camera-fill me-2"></i>
+                Start Crop Diagnosis
+
+            </a>
+
+            <a href="{% url 'diagnostics:about' %}"
+               class="btn btn-outline-hero">
+
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+
+            </a>
+
+        </div>
+
+        <div class="mt-4 small text-white-50">
+
+            <i class="bi bi-shield-check me-1"></i>
+            Early screening and agricultural decision support
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     INTRODUCTION
+================================ -->
+
+<section class="py-4 mb-5">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-lg-6">
+
+            <span class="crop-label">
+                WELCOME TO CROPCARE NG
+            </span>
+
+            <h2 class="section-heading mt-3 mb-3">
+                Making Crop Disease Screening Smarter
+            </h2>
+
+            <div class="heading-line"
+                 style="margin-left:0;"></div>
+
+            <p class="text-secondary lh-lg">
+                CropCare NG is an AI-driven crop disease
+                predictive system designed to support the
+                early identification of selected crop diseases
+                affecting Nigerian agriculture.
+            </p>
+
+            <p class="text-secondary lh-lg">
+                By analysing uploaded or captured leaf
+                photographs, the system uses a Convolutional
+                Neural Network (CNN) to identify selected crop
+                conditions and provide relevant information.
+            </p>
+
+            <a href="{% url 'diagnostics:about' %}"
+               class="btn btn-success px-4 mt-2">
+
+                Discover More
+                <i class="bi bi-arrow-right ms-2"></i>
+
+            </a>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <img
+                src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1000&q=85"
+                alt="Green agricultural farmland"
+                class="img-fluid rounded-4 shadow-sm"
+                style="width:100%;height:340px;object-fit:cover;">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     KEY FEATURES
+================================ -->
+
+<section class="py-5 mb-5">
+
+    <div class="text-center mb-5">
+
+        <span class="crop-label">OUR FEATURES</span>
+
+        <h2 class="section-heading mt-3">
+            What CropCare NG Offers
+        </h2>
+
+        <div class="heading-line"></div>
+
+        <p class="section-subtitle">
+            A simple technology platform designed to support
+            crop disease screening and agricultural decisions.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-camera"></i>
+                </div>
+
+                <h5 class="fw-bold">Leaf Image Upload</h5>
+
+                <p class="text-secondary small lh-lg mb-0">
+                    Upload a crop leaf photograph or capture
+                    one directly using your mobile device.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-cpu"></i>
+                </div>
+
+                <h5 class="fw-bold">AI Image Analysis</h5>
+
+                <p class="text-secondary small lh-lg mb-0">
+                    CNN-based image analysis helps identify
+                    selected crop diseases and healthy leaves.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-clipboard2-pulse"></i>
+                </div>
+
+                <h5 class="fw-bold">Diagnosis Results</h5>
+
+                <p class="text-secondary small lh-lg mb-0">
+                    View the predicted crop condition and
+                    its corresponding confidence score.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-journal-text"></i>
+                </div>
+
+                <h5 class="fw-bold">Diagnosis History</h5>
+
+                <p class="text-secondary small lh-lg mb-0">
+                    Access previous crop image analysis
+                    records through your account.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-lightbulb"></i>
+                </div>
+
+                <h5 class="fw-bold">Agricultural Information</h5>
+
+                <p class="text-secondary small lh-lg mb-0">
+                    Access relevant disease information and
+                    management guidance available in the system.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="bi bi-phone"></i>
+                </div>
+
+                <h5 class="fw-bold">Mobile Friendly</h5>
+
+                <p class="text-secondary small lh-lg mb-0">
+                    Use the web application on smartphones,
+                    tablets and desktop computers.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     SUPPORTED CROPS
+================================ -->
+
+<section class="py-5 mb-5">
+
+    <div class="text-center mb-5">
+
+        <span class="crop-label">CROP COVERAGE</span>
+
+        <h2 class="section-heading mt-3">
+            Crops Supported By Our System
+        </h2>
+
+        <div class="heading-line"></div>
+
+        <p class="section-subtitle">
+            The current system focuses on cassava,
+            maize and tomato leaf disease classification.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+
+        <!-- CASSAVA -->
+        <div class="col-md-4">
+
+            <div class="crop-card">
+
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/CASSAVA_LEAVES.jpg?width=800"
+                    alt="Cassava plant and leaves">
+
+                <div class="crop-card-body">
+
+                    <span class="crop-label">01 • ROOT CROP</span>
+
+                    <h5 class="fw-bold mt-3">
+                        Cassava
+                    </h5>
+
+                    <p class="text-secondary small lh-lg">
+                        Includes Cassava Mosaic Disease,
+                        Cassava Brown Streak Disease
+                        and Healthy classification.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIZE -->
+        <div class="col-md-4">
+
+            <div class="crop-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=85"
+                    alt="Maize crop">
+
+                <div class="crop-card-body">
+
+                    <span class="crop-label">02 • CEREAL CROP</span>
+
+                    <h5 class="fw-bold mt-3">
+                        Maize
+                    </h5>
+
+                    <p class="text-secondary small lh-lg">
+                        Includes Southern Rust,
+                        Northern Corn Leaf Blight
+                        and Healthy classification.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOMATO -->
+        <div class="col-md-4">
+
+            <div class="crop-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=800&q=85"
+                    alt="Fresh tomato crop">
+
+                <div class="crop-card-body">
+
+                    <span class="crop-label">03 • VEGETABLE CROP</span>
+
+                    <h5 class="fw-bold mt-3">
+                        Tomato
+                    </h5>
+
+                    <p class="text-secondary small lh-lg">
+                        Includes Early Blight,
+                        Late Blight and Healthy
+                        classification.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     HOW IT WORKS
+================================ -->
+
+<section class="py-5 mb-5">
+
+    <div class="text-center mb-5">
+
+        <span class="crop-label">SIMPLE PROCESS</span>
+
+        <h2 class="section-heading mt-3">
+            How CropCare NG Works
+        </h2>
+
+        <div class="heading-line"></div>
+
+        <p class="section-subtitle">
+            Screen your crop leaf photograph through
+            three simple steps.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4 text-center">
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="process-number mx-auto">1</div>
+
+                <i class="bi bi-cloud-arrow-up display-4"
+                   style="color:#12616A;"></i>
+
+                <h5 class="fw-bold mt-3">
+                    Upload a Leaf Image
+                </h5>
+
+                <p class="small text-secondary mb-0">
+                    Select or capture a clear photograph
+                    of a single crop leaf.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="process-number mx-auto">2</div>
+
+                <i class="bi bi-robot display-4"
+                   style="color:#12616A;"></i>
+
+                <h5 class="fw-bold mt-3">
+                    AI Analysis
+                </h5>
+
+                <p class="small text-secondary mb-0">
+                    The trained CNN model analyses the
+                    image and generates a prediction.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="process-number mx-auto">3</div>
+
+                <i class="bi bi-file-earmark-medical display-4"
+                   style="color:#12616A;"></i>
+
+                <h5 class="fw-bold mt-3">
+                    View Your Results
+                </h5>
+
+                <p class="small text-secondary mb-0">
+                    View the predicted condition,
+                    confidence score and available
+                    management information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     TECHNOLOGY
+================================ -->
+
+<section class="technology-section p-4 p-md-5 mb-5">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-lg-8">
+
+            <span class="badge bg-warning text-dark mb-3">
+                OUR TECHNOLOGY
+            </span>
+
+            <h2 class="fw-bold mb-3">
+                Artificial Intelligence Meets Agriculture
+            </h2>
+
+            <p class="text-white-50 lh-lg">
+                CropCare NG combines image processing,
+                deep learning and database technology
+                to support the identification of selected
+                crop diseases.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+
+                <span class="badge bg-light text-dark p-2">Python</span>
+                <span class="badge bg-light text-dark p-2">TensorFlow</span>
+                <span class="badge bg-light text-dark p-2">CNN</span>
+                <span class="badge bg-light text-dark p-2">Flask</span>
+                <span class="badge bg-light text-dark p-2">PostgreSQL</span>
+                <span class="badge bg-light text-dark p-2">Bootstrap</span>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 text-center">
+
+            <i class="bi bi-cpu"
+               style="font-size:100px;color:#F59E0B;"></i>
+
+            <h5 class="fw-bold mt-3">
+                Intelligent Crop Screening
+            </h5>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     CALL TO ACTION
+================================ -->
+
+<section class="cta-section p-4 p-md-5 text-center mb-5">
+
+    <i class="bi bi-flower3 display-3"
+       style="color:#12616A;"></i>
+
+    <h2 class="section-heading mt-3">
+        Ready to Screen Your Crop?
+    </h2>
+
+    <p class="text-secondary mx-auto"
+       style="max-width:650px;">
+
+        Start using CropCare NG to analyse selected
+        crop leaf photographs and access useful
+        agricultural decision-support information.
+
+    </p>
+
+    <a href="{% url 'diagnostics:workbench' %}"
+       class="btn btn-success btn-lg px-5 mt-3">
+
+        <i class="bi bi-camera-fill me-2"></i>
+        Get Started Now
+
+    </a>
+
+</section>
+
+
+<!-- ==============================
+     ADVISORY NOTICE
+================================ -->
+
+<div class="alert alert-warning p-4 mb-4">
+
+    <div class="d-flex align-items-start gap-3">
+
+        <i class="bi bi-shield-exclamation fs-3"></i>
+
+        <div>
+
+            <h6 class="fw-bold">
+                Important Agricultural Advisory
+            </h6>
+
+            <p class="small mb-0">
+                CropCare NG is an early crop disease screening
+                and decision-support system. AI predictions
+                do not replace qualified agronomists,
+                plant pathologists or agricultural extension
+                officers. Seek expert guidance before
+                applying agricultural treatments.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==============================
+     CONTACT SECTION
+================================ -->
+
+<section class="text-center py-4 mb-3">
+
+    <h4 class="fw-bold" style="color:#073B42;">
+        Have Questions About CropCare NG?
+    </h4>
+
+    <p class="text-secondary">
+        We welcome your enquiries, suggestions and feedback.
+    </p>
+
+    <a href="{% url 'diagnostics:contact' %}"
+       class="btn btn-outline-success px-4">
+
+        <i class="bi bi-envelope me-2"></i>
+        Contact Us
+
+    </a>
+
+</section>
+
+
+{% endblock %}

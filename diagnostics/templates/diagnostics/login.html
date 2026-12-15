@@ -1,0 +1,166 @@
+{% extends "diagnostics/base.html" %}
+{% block title %}Sign In — CropCare NG{% endblock %}
+
+{% block extra_css %}
+<style>
+  .auth-card {
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .auth-top-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--accent));
+  }
+  .auth-badge {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+  .btn-auth-submit {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+  }
+  .btn-auth-submit:hover,
+  .btn-auth-submit:focus {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #ffffff;
+  }
+  .field-note-box {
+    background-color: #f8fbfb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center py-2 py-md-4">
+  <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+    <div class="card auth-card border-0">
+      <div class="auth-top-bar"></div>
+
+      <div class="card-body p-4 p-sm-5">
+        <div class="mb-4">
+          <span class="badge rounded-pill auth-badge px-3 py-2 mb-3">
+            <i class="bi bi-shield-check me-1"></i> CropCare NG Field Portal
+          </span>
+          <h1 class="h3 fw-bold mb-1" style="color: var(--primary-dark);">Welcome back</h1>
+          <p class="text-muted small mb-0">
+            Sign in to screen Cassava, Maize, and Tomato leaves, check confidence scores, and review treatment guidance.
+          </p>
+        </div>
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2 px-3 small mb-4" role="alert">
+            {% for error in form.non_field_errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" id="loginForm" novalidate>
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label for="{{ form.username.id_for_label }}" class="form-label fw-semibold small">
+              Username
+            </label>
+            <input type="text"
+                   name="{{ form.username.html_name }}"
+                   id="{{ form.username.id_for_label }}"
+                   value="{{ form.username.value|default:'' }}"
+                   autocomplete="username"
+                   autocapitalize="none"
+                   autocorrect="off"
+                   spellcheck="false"
+                   required
+                   placeholder="Enter your username"
+                   class="form-control form-control-lg fs-6 rounded-3 {% if form.username.errors %}is-invalid{% endif %}" />
+            {% if form.username.errors %}
+              <div class="invalid-feedback">{{ form.username.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-4">
+            <label for="{{ form.password.id_for_label }}" class="form-label fw-semibold small">
+              Password
+            </label>
+            <div class="input-group input-group-lg">
+              <input type="password"
+                     name="{{ form.password.html_name }}"
+                     id="{{ form.password.id_for_label }}"
+                     autocomplete="current-password"
+                     required
+                     placeholder="Enter your password"
+                     class="form-control fs-6 rounded-start-3 {% if form.password.errors %}is-invalid{% endif %}" />
+              <button type="button"
+                      id="togglePasswordBtn"
+                      aria-label="Show or hide password"
+                      aria-pressed="false"
+                      class="btn btn-outline-secondary fs-6 rounded-end-3 px-3">
+                Show
+              </button>
+              {% if form.password.errors %}
+                <div class="invalid-feedback d-block">{{ form.password.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" id="loginSubmitBtn" class="btn btn-auth-submit fs-6">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+            </button>
+          </div>
+        </form>
+
+        <div class="field-note-box p-3 mt-4 small text-muted d-flex align-items-start gap-2">
+          <i class="bi bi-info-circle-fill text-success mt-0.5 flex-shrink-0"></i>
+          <div>
+            Designed for mobile browsers in the field—supports camera leaf capture, scan history, and organic or chemical treatment guides.
+          </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <p class="text-center text-muted small mb-0">
+          New to CropCare NG?
+          <a href="{% url 'diagnostics:register' %}" class="fw-semibold text-decoration-none" style="color: var(--primary);">
+            Create an account
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const toggleBtn = document.getElementById("togglePasswordBtn");
+  const passwordInput = document.getElementById("{{ form.password.id_for_label }}");
+  const loginForm = document.getElementById("loginForm");
+  const submitBtn = document.getElementById("loginSubmitBtn");
+
+  if (toggleBtn && passwordInput) {
+    toggleBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      toggleBtn.textContent = isHidden ? "Hide" : "Show";
+      toggleBtn.setAttribute("aria-pressed", String(isHidden));
+      passwordInput.focus();
+    });
+  }
+
+  if (loginForm && submitBtn) {
+    loginForm.addEventListener("submit", () => {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Signing In...';
+    });
+  }
+</script>
+{% endblock %}

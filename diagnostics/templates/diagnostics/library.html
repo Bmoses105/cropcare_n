@@ -1,0 +1,103 @@
+{% extends "diagnostics/base.html" %}
+{% block title %}Treatment Library — CropCare NG{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 mb-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Crop Disease & Treatment Library</h1>
+      <p class="text-sm text-slate-600 mt-1">
+        Browse symptoms, organic management, chemical guidance, and prevention steps for Cassava, Maize, and Tomato.
+      </p>
+    </div>
+
+    <form method="get" class="flex flex-wrap items-center gap-2">
+      <input type="text"
+             name="q"
+             value="{{ query }}"
+             placeholder="Search symptom or disease..."
+             class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none" />
+      <select name="crop"
+              class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none">
+        <option value="">All Crops</option>
+        <option value="Cassava" {% if selected_crop == "Cassava" %}selected{% endif %}>Cassava</option>
+        <option value="Maize" {% if selected_crop == "Maize" %}selected{% endif %}>Maize</option>
+        <option value="Tomato" {% if selected_crop == "Tomato" %}selected{% endif %}>Tomato</option>
+      </select>
+      <button type="submit"
+              class="rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-sm font-semibold transition">
+        Filter
+      </button>
+      {% if selected_crop or query %}
+        <a href="{% url 'diagnostics:library' %}"
+           class="rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 px-3.5 py-2 text-sm font-semibold transition">
+          Reset
+        </a>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Quick Crop Filter Pills -->
+  <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-stone-100 text-xs font-semibold">
+    <a href="{% url 'diagnostics:library' %}"
+       class="px-3 py-1.5 rounded-lg {% if not selected_crop %}bg-emerald-700 text-white{% else %}bg-stone-100 text-slate-700 hover:bg-stone-200{% endif %}">
+      All Crops
+    </a>
+    <a href="?crop=Cassava{% if query %}&q={{ query|urlencode }}{% endif %}"
+       class="px-3 py-1.5 rounded-lg {% if selected_crop == 'Cassava' %}bg-emerald-700 text-white{% else %}bg-stone-100 text-slate-700 hover:bg-stone-200{% endif %}">
+      Cassava
+    </a>
+    <a href="?crop=Maize{% if query %}&q={{ query|urlencode }}{% endif %}"
+       class="px-3 py-1.5 rounded-lg {% if selected_crop == 'Maize' %}bg-emerald-700 text-white{% else %}bg-stone-100 text-slate-700 hover:bg-stone-200{% endif %}">
+      Maize
+    </a>
+    <a href="?crop=Tomato{% if query %}&q={{ query|urlencode }}{% endif %}"
+       class="px-3 py-1.5 rounded-lg {% if selected_crop == 'Tomato' %}bg-emerald-700 text-white{% else %}bg-stone-100 text-slate-700 hover:bg-stone-200{% endif %}">
+      Tomato
+    </a>
+  </div>
+</div>
+
+<div class="mb-5 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-950">
+  <strong>Safety Reminder:</strong> Always check current product labels and consult a qualified agricultural extension officer or agronomist before applying any chemical control.
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  {% for item in diseases %}
+    <article class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold
+            {% if item.is_healthy %}bg-emerald-100 text-emerald-900{% else %}bg-amber-100 text-amber-900{% endif %}">
+            {{ item.crop_type }} • {{ item.disease_code }}
+          </span>
+          <h2 class="text-lg font-bold text-slate-900 mt-1.5">{{ item.disease_name }}</h2>
+        </div>
+      </div>
+
+      <div class="text-sm text-slate-700 space-y-3">
+        <div>
+          <strong class="text-slate-900 block text-xs uppercase tracking-wide">Symptoms</strong>
+          <p class="mt-0.5 leading-relaxed">{{ item.symptoms }}</p>
+        </div>
+        <div>
+          <strong class="text-slate-900 block text-xs uppercase tracking-wide">Organic & Cultural Management</strong>
+          <p class="mt-0.5 leading-relaxed">{{ item.organic_remedy }}</p>
+        </div>
+        <div>
+          <strong class="text-slate-900 block text-xs uppercase tracking-wide">Chemical Control</strong>
+          <p class="mt-0.5 leading-relaxed">{{ item.chemical_remedy }}</p>
+        </div>
+        <div>
+          <strong class="text-slate-900 block text-xs uppercase tracking-wide">Prevention</strong>
+          <p class="mt-0.5 leading-relaxed">{{ item.prevention_steps }}</p>
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <div class="col-span-full bg-white rounded-2xl border border-stone-200 p-8 text-center text-sm text-slate-500">
+      No matching disease entries found.
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

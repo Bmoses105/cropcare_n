@@ -1,0 +1,329 @@
+
+{% extends "diagnostics/base.html" %}
+
+{% block title %}About Us | CropCare NG - {% endblock %}
+
+{% block content %}
+
+<!-- ABOUT HERO -->
+<section class="rounded-4 overflow-hidden shadow-sm mb-4"
+         style="background:linear-gradient(120deg,#073B42,#12616A);">
+
+    <div class="row align-items-center g-0">
+
+        <div class="col-lg-7 p-4 p-md-5 text-white">
+
+            <span class="badge rounded-pill px-3 py-2 mb-3"
+                  style="background:#F59E0B;color:#073B42;">
+                ABOUT CROPCARE NG
+            </span>
+
+            <h1 class="display-5 fw-bold mb-3">
+                Smarter Agriculture Through Artificial Intelligence
+            </h1>
+
+            <p class="text-white-50 fs-6 mb-4">
+                Empowering Nigerian farmers with AI-driven crop disease
+                identification and early agricultural decision support.
+            </p>
+
+            <a href="{% url 'diagnostics:workbench' %}"
+               class="btn btn-warning fw-semibold px-4 py-2">
+                <i class="bi bi-camera me-2"></i>
+                Start Crop Diagnosis
+            </a>
+
+        </div>
+
+        <div class="col-lg-5">
+            <img
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85"
+                alt="Green agricultural farmland"
+                class="w-100 h-100"
+                style="min-height:300px;object-fit:cover;">
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="card border-0 p-4 p-md-5 mb-4">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-lg-8">
+
+            <span class="text-uppercase fw-bold small"
+                  style="color:#12616A;letter-spacing:2px;">
+                Who We Are
+            </span>
+
+            <h2 class="fw-bold mt-2 mb-3">
+                About Our Agricultural Support System
+            </h2>
+
+            <p class="text-secondary lh-lg">
+                CropCare NG is an AI-driven crop disease predictive
+                system developed to support early identification
+                of selected crop diseases affecting Nigerian agriculture.
+            </p>
+
+            <p class="text-secondary lh-lg mb-0">
+                The platform allows users to upload or capture
+                photographs of crop leaves for analysis using a
+                Convolutional Neural Network (CNN). Based on the
+                model's prediction, the system presents the identified
+                crop condition and relevant agricultural information.
+            </p>
+
+        </div>
+
+        <div class="col-lg-4 text-center">
+
+            <div class="rounded-4 p-4"
+                 style="background:#E5F3F1;">
+
+                <i class="bi bi-robot display-1"
+                   style="color:#12616A;"></i>
+
+                <h5 class="fw-bold mt-3">
+                    AI-Powered Diagnosis
+                </h5>
+
+                <p class="small text-secondary mb-0">
+                    Supporting early crop disease screening
+                    through intelligent image analysis.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OBJECTIVES -->
+<section class="mb-4">
+
+    <div class="text-center mb-4">
+
+        <span class="text-uppercase fw-bold small"
+              style="color:#12616A;letter-spacing:2px;">
+            Our Purpose
+        </span>
+
+        <h2 class="fw-bold mt-2">Our Objectives</h2>
+
+        <p class="text-secondary">
+            Technology-driven support for better agricultural decisions.
+        </p>
+
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center">
+
+                <i class="bi bi-search display-5 mb-3"
+                   style="color:#12616A;"></i>
+
+                <h5 class="fw-bold">Early Identification</h5>
+
+                <p class="text-secondary small mb-0">
+                    Help farmers screen crop leaves for selected
+                    diseases at an early stage.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center">
+
+                <i class="bi bi-lightbulb display-5 mb-3"
+                   style="color:#12616A;"></i>
+
+                <h5 class="fw-bold">Decision Support</h5>
+
+                <p class="text-secondary small mb-0">
+                    Provide useful crop disease information to
+                    support informed agricultural decisions.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center">
+
+                <i class="bi bi-phone display-5 mb-3"
+                   style="color:#12616A;"></i>
+
+                <h5 class="fw-bold">Easy Accessibility</h5>
+
+                <p class="text-secondary small mb-0">
+                    Provide a simple web-based platform for
+                    uploading and analysing crop leaf photographs.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SUPPORTED CROPS -->
+<section class="card border-0 p-4 p-md-5 mb-4">
+
+    <div class="text-center mb-4">
+
+        <span class="text-uppercase fw-bold small"
+              style="color:#12616A;letter-spacing:2px;">
+            Our Coverage
+        </span>
+
+        <h2 class="fw-bold mt-2">Supported Crops</h2>
+
+        <p class="text-secondary">
+            The current system focuses on three selected agricultural crops.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="text-center">
+
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/CASSAVA_LEAVES.jpg?width=700"
+                    alt="Cassava leaves (Manihot esculenta)"
+                    class="img-fluid rounded-4 mb-3"
+                    style="height:190px;width:100%;object-fit:cover;">
+
+                <h5 class="fw-bold">Cassava</h5>
+
+                <p class="small text-secondary">
+                    Cassava Mosaic Disease, Cassava Brown Streak
+                    and Healthy classification.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="text-center">
+
+                <img
+                    src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=700&q=80"
+                    alt="Maize crop"
+                    class="img-fluid rounded-4 mb-3"
+                    style="height:190px;width:100%;object-fit:cover;">
+
+                <h5 class="fw-bold">Maize</h5>
+
+                <p class="small text-secondary">
+                    Southern Rust, Northern Corn Leaf Blight
+                    and Healthy classification.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="text-center">
+
+                <img
+                    src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=700&q=80"
+                    alt="Tomato crop"
+                    class="img-fluid rounded-4 mb-3"
+                    style="height:190px;width:100%;object-fit:cover;">
+
+                <h5 class="fw-bold">Tomato</h5>
+
+                <p class="small text-secondary">
+                    Early Blight, Late Blight
+                    and Healthy classification.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGY -->
+<section class="rounded-4 p-4 p-md-5 text-white mb-4"
+         style="background:linear-gradient(120deg,#073B42,#12616A);">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-lg-8">
+
+            <h2 class="fw-bold mb-3">
+                Technology Behind AI-Driven Crop Disease Predictive System
+            </h2>
+
+            <p class="text-white-50 lh-lg">
+                The system combines artificial intelligence,
+                image processing and database technology to
+                support crop disease identification.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <span class="badge bg-light text-dark p-2">Python</span>
+                <span class="badge bg-light text-dark p-2">Convolutional Neural Network</span>
+                <span class="badge bg-light text-dark p-2">TensorFlow</span>
+                <span class="badge bg-light text-dark p-2">Flask</span>
+                <span class="badge bg-light text-dark p-2">PostgreSQL</span>
+                <span class="badge bg-light text-dark p-2">Bootstrap</span>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 text-center">
+
+            <i class="bi bi-cpu display-1"
+               style="color:#F59E0B;"></i>
+
+            <h5 class="fw-bold mt-3">
+                Intelligent Image Analysis
+            </h5>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADVISORY -->
+<div class="alert alert-warning d-flex gap-3 align-items-start p-4">
+
+    <i class="bi bi-shield-exclamation fs-3"></i>
+
+    <div>
+        <h6 class="fw-bold">Important Agricultural Advisory</h6>
+
+        <p class="mb-0 small">
+            CropCare NG - AI-Driven Crop Disease Predictive System is an early disease screening and
+            decision-support tool. Its AI predictions are not
+            a replacement for qualified agronomists, plant
+            pathologists or agricultural extension officers.
+            Seek professional advice before applying treatments.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

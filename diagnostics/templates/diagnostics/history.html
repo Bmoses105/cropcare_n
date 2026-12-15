@@ -1,0 +1,410 @@
+
+{% extends "diagnostics/base.html" %}
+
+{% block title %}Diagnosis History | CropCare NG{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* History Page */
+    .history-header {
+        background: linear-gradient(120deg, #073B42, #12616A, #18818A);
+        border-radius: 16px;
+        padding: 28px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .history-header::after {
+        content: "\F4D8";
+        font-family: "bootstrap-icons";
+        position: absolute;
+        right: 25px;
+        top: 10px;
+        font-size: 100px;
+        color: rgba(255,255,255,.08);
+    }
+
+    .history-card {
+        background: white;
+        border: 1px solid #DCE9E8;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(7,59,66,.05);
+        overflow: hidden;
+    }
+
+    .filter-btn {
+        border: 1px solid #DCE9E8;
+        background: #F5F8F7;
+        color: #12616A;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: .82rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .filter-btn:hover {
+        background: #D9F0EF;
+        color: #073B42;
+    }
+
+    .filter-btn.active {
+        background: #12616A;
+        border-color: #12616A;
+        color: white;
+    }
+
+    .history-table {
+        vertical-align: middle;
+        min-width: 750px;
+    }
+
+    .history-table thead th {
+        background: #F0F7F6;
+        color: #527174;
+        font-size: .72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        padding: 15px 12px;
+        border-bottom: 1px solid #DCE9E8;
+        white-space: nowrap;
+    }
+
+    .history-table tbody td {
+        padding: 13px 12px;
+        border-bottom: 1px solid #EEF3F2;
+        font-size: .84rem;
+        color: #334B4E;
+    }
+
+    .history-table tbody tr:hover {
+        background: #F7FBFA;
+    }
+
+    .leaf-thumbnail {
+        width: 58px;
+        height: 58px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid #DCE9E8;
+        background: #F5F8F7;
+    }
+
+    .crop-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #E5F4F0;
+        color: #12616A;
+        font-size: .72rem;
+        font-weight: 700;
+    }
+
+    .confidence-badge {
+        display: inline-block;
+        background: #E5F5EC;
+        color: #166534;
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: .75rem;
+        font-weight: 700;
+    }
+
+    .btn-view-report {
+        background: #12616A;
+        color: white;
+        border-radius: 7px;
+        padding: 7px 12px;
+        font-size: .75rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: .2s;
+    }
+
+    .btn-view-report:hover {
+        background: #073B42;
+        color: white;
+    }
+
+    .empty-state {
+        padding: 65px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 75px;
+        height: 75px;
+        background: #E5F4F0;
+        color: #12616A;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 18px;
+    }
+
+    @media(max-width: 575.98px) {
+        .history-header {
+            padding: 22px 18px;
+        }
+
+        .history-header h1 {
+            font-size: 1.35rem;
+        }
+
+        .history-header::after {
+            font-size: 65px;
+            right: 10px;
+        }
+
+        .filter-btn {
+            padding: 7px 11px;
+            font-size: .75rem;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="history-header mb-4">
+
+    <div class="position-relative" style="z-index:1;">
+
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-clock-history fs-4"></i>
+            <span class="small fw-semibold text-white-50">
+                DIAGNOSTIC RECORDS
+            </span>
+        </div>
+
+        <h1 class="fw-bold mb-2">Diagnosis History</h1>
+
+        <p class="mb-0 small text-white-50">
+            Review previous crop disease scans, AI predictions
+            and diagnostic reports.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- HISTORY CARD -->
+<div class="history-card">
+
+    <!-- CARD HEADER -->
+    <div class="p-3 p-md-4 border-bottom">
+
+        <div class="d-flex flex-column flex-md-row
+                    justify-content-between align-items-md-center gap-3">
+
+            <div>
+                <h5 class="fw-bold mb-1" style="color:#073B42;">
+                    <i class="bi bi-journal-medical me-2"></i>
+                    Diagnostic Records
+                </h5>
+
+                <p class="text-secondary small mb-0">
+                    Filter your previous diagnoses by crop type.
+                </p>
+            </div>
+
+            <a href="{% url 'diagnostics:workbench' %}"
+               class="btn btn-success btn-sm px-3 py-2">
+
+                <i class="bi bi-camera me-1"></i>
+                New Diagnosis
+
+            </a>
+
+        </div>
+
+        <!-- CROP FILTERS -->
+        <div class="d-flex flex-wrap gap-2 mt-4">
+
+            <a href="{% url 'diagnostics:history' %}"
+               class="filter-btn {% if not selected_crop %}active{% endif %}">
+
+                <i class="bi bi-grid me-1"></i>
+                All Crops
+
+            </a>
+
+            <a href="?crop=Cassava"
+               class="filter-btn {% if selected_crop == 'Cassava' %}active{% endif %}">
+
+                Cassava
+
+            </a>
+
+            <a href="?crop=Maize"
+               class="filter-btn {% if selected_crop == 'Maize' %}active{% endif %}">
+
+                Maize
+
+            </a>
+
+            <a href="?crop=Tomato"
+               class="filter-btn {% if selected_crop == 'Tomato' %}active{% endif %}">
+
+                Tomato
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY CONTENT -->
+    {% if logs %}
+
+        <div class="table-responsive">
+
+            <table class="table history-table mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Leaf Image</th>
+                        <th>Crop Type</th>
+                        <th>Predicted Condition</th>
+                        <th>Confidence</th>
+                        <th>Date & Time</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in logs %}
+
+                    <tr>
+
+                        <!-- IMAGE -->
+                        <td>
+                            <img src="{{ item.image.url }}"
+                                 alt="{{ item.crop_name }} leaf"
+                                 class="leaf-thumbnail">
+                        </td>
+
+                        <!-- CROP -->
+                        <td>
+                            <span class="crop-badge">
+                                <i class="bi bi-flower1 me-1"></i>
+                                {{ item.crop_name }}
+                            </span>
+                        </td>
+
+                        <!-- DISEASE -->
+                        <td>
+                            <span class="fw-semibold">
+                                {{ item.disease_found }}
+                            </span>
+                        </td>
+
+                        <!-- CONFIDENCE -->
+                        <td>
+                            <span class="confidence-badge">
+                                <i class="bi bi-check-circle me-1"></i>
+                                {{ item.confidence|floatformat:1 }}%
+                            </span>
+                        </td>
+
+                        <!-- DATE -->
+                        <td>
+                            <div class="fw-semibold small">
+                                {{ item.created_at|date:"M d, Y" }}
+                            </div>
+
+                            <div class="text-secondary"
+                                 style="font-size:.72rem;">
+                                <i class="bi bi-clock me-1"></i>
+                                {{ item.created_at|date:"H:i" }}
+                            </div>
+                        </td>
+
+                        <!-- ACTION -->
+                        <td class="text-center">
+
+                            <a href="{% url 'diagnostics:result' item.pk %}"
+                               class="btn-view-report">
+
+                                <i class="bi bi-file-earmark-text me-1"></i>
+                                View Report
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="bi bi-folder2-open"></i>
+            </div>
+
+            <h5 class="fw-bold" style="color:#073B42;">
+                No Diagnosis Records Found
+            </h5>
+
+            <p class="text-secondary small mx-auto"
+               style="max-width:400px;">
+
+                There are currently no diagnostic records
+                available for the selected crop category.
+                Start a new crop diagnosis to build your history.
+
+            </p>
+
+            <a href="{% url 'diagnostics:workbench' %}"
+               class="btn btn-success px-4 py-2 mt-2">
+
+                <i class="bi bi-camera me-2"></i>
+                Start New Diagnosis
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- INFORMATION NOTE -->
+<div class="alert mt-4 d-flex align-items-start gap-2"
+     style="background:#E5F4F5;color:#075985;">
+
+    <i class="bi bi-info-circle-fill mt-1"></i>
+
+    <div class="small">
+        <strong>Important:</strong>
+        Historical AI predictions are provided for reference
+        and should not be treated as confirmed laboratory diagnoses.
+        Consult a qualified agricultural extension officer
+        for professional assessment.
+    </div>
+
+</div>
+
+{% endblock %}
